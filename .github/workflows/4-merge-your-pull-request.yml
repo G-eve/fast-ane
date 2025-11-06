@@ -25,6 +25,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/steps
+          sparse-checkout-cone-mode: false
       - id: get_step
         run: |
           echo "current_step=$(cat ./.github/steps/-step.txt)" >> $GITHUB_OUTPUT
@@ -46,6 +50,7 @@ jobs:
 
     # We'll run Ubuntu for performance instead of Mac or Windows.
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       # We'll need to check out the repository so that we can edit the README.
@@ -53,6 +58,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0 # Let's get all the branches.
+          persist-credentials: true
 
       # In README.md, switch step 4 for step X.
       - name: Update to step X
